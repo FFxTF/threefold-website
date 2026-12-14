@@ -52,6 +52,13 @@
   --chips-gap: 16px; /* between a title and its chips */
 }
 
+/* Phones: a smaller inset on the open row, to leave the chips more room. */
+@media (max-width: 599px) {
+  :root {
+    --row-inset: 16px;
+  }
+}
+
 @media (min-width: 768px) {
   :root {
     --size-h3: 32px;
