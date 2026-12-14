@@ -49,16 +49,14 @@
   /* "What we do" rows */
   --row-pad: 24px; /* above and below each row */
   --row-indent: 44px; /* 24px number column + 20px gap */
-  --chips-indent: var(--row-indent); /* chips line up with the title */
+  --chips-indent: 0px; /* chips line up with the row number, not the title */
   --chips-gap: 16px; /* between a title and its chips */
 }
 
-/* Phones: a smaller inset on the open row, and the chips line up with the number
-   instead of the title, so they have room to sit on one line. */
+/* Phones: a smaller inset on the open row, to leave the chips more room. */
 @media (max-width: 599px) {
   :root {
     --row-inset: 16px;
-    --chips-indent: 0px;
   }
 }
 
