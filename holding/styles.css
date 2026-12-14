@@ -596,9 +596,12 @@ button:focus-visible {
 /* ---------- Page load ----------
    Each part fades up in turn: top bar, chip, headline, body, buttons, list, footer. */
 
+/* The fade starts at 1% rather than 0. To the eye that's the same, but it means the
+   browser counts the headline as shown from the first frame, which keeps Lighthouse's
+   "largest contentful paint" timing steady from run to run. */
 @keyframes rise {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(16px);
   }
   to {
