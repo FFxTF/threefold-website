@@ -1,0 +1,417 @@
+/* Threefold holding page.
+   Figma: "The Threefold Website", page 12 Holding page.
+   Mobile first: one column by default, two columns from 1100px. */
+
+/* ---------- Tokens ---------- */
+
+:root {
+  /* Colour */
+  --ink-900: #0e0e0e;
+  --cream-50: #f6f4ec;
+  --cream-100: #ece9de;
+  --stone-600: #5e5b54;
+  --violet-500: #9e00f8;
+  --border-default: #dcd8cc;
+  --border-strong: #0e0e0e;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-ui: 200ms;
+  --duration-reveal: 450ms;
+  --duration-load: 800ms;
+
+  /* Type */
+  --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --size-h3: 26px;
+  --size-body: 17px;
+
+  /* Page padding */
+  --pad-block: 24px;
+  --pad-inline: 20px;
+
+  /* "What we do" rows */
+  --row-pad: 24px; /* above and below each row */
+  --row-indent: 44px; /* 24px number column + 20px gap */
+  --chips-gap: 16px; /* between a title and its chips */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --size-h3: 32px;
+    --size-body: 20px;
+    --pad-block: 40px;
+    --pad-inline: 40px;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --pad-inline: 64px;
+  }
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream-50);
+  color: var(--ink-900);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--violet-500);
+  outline-offset: 4px;
+}
+
+/* ---------- Page frame ---------- */
+
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--pad-block) var(--pad-inline);
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.topbar__logo {
+  width: 104px;
+  height: auto;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Instagram and Facebook only show from tablet up; phones get LinkedIn alone. */
+.social__item--wide {
+  display: none;
+}
+
+.social__link {
+  display: block;
+  padding-block: 12px; /* a comfortable tap area around a 15px label */
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+
+@media (min-width: 768px) {
+  .topbar__logo {
+    width: 120px;
+  }
+  .social__item--wide {
+    display: block;
+  }
+}
+
+/* ---------- Main area ---------- */
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding-block: 56px;
+}
+
+/* ---------- Message column ---------- */
+
+.message {
+  container-type: inline-size; /* the headline sizes itself to this column */
+  width: 100%;
+  max-width: 680px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--violet-500);
+}
+
+.headline {
+  margin-top: 28px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-optical-sizing: auto;
+  /* 88px in the full 680px column, about 44px in a 350px phone column. */
+  font-size: clamp(44px, 10vw, 88px);
+  font-size: clamp(44px, 12.94cqi, 88px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  max-width: 560px;
+  margin-top: 24px;
+  color: var(--stone-600);
+  font-size: var(--size-body);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  margin-top: 36px;
+}
+
+.button,
+.text-link {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 17px 24px 17px 28px;
+  border-radius: var(--radius-full);
+  background: var(--ink-900);
+  color: var(--cream-50);
+}
+
+.text-link {
+  display: inline-flex;
+  padding-block: 14px; /* tap area; the underline sits on the inner span */
+}
+
+.text-link__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.arrow {
+  display: inline-block;
+}
+
+@media (min-width: 768px) {
+  .main {
+    gap: 72px;
+    padding-block: 72px;
+  }
+  .headline {
+    margin-top: 32px;
+  }
+  .contact {
+    margin-top: 40px;
+  }
+}
+
+/* ---------- "What we do" list ---------- */
+
+.services__label {
+  color: var(--stone-600);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.services__list {
+  margin-top: 24px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.service {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.service__heading {
+  font: inherit;
+}
+
+/* The row itself. It opens its chips; it isn't a link, so the cursor stays an arrow. */
+.service__button {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  width: 100%;
+  margin: 0;
+  padding: var(--row-pad) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.service__number {
+  flex: none;
+  width: 24px;
+  color: var(--stone-600);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.service__title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: var(--size-h3);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+/* Chip panel: closed by default. The grid row goes from 0fr to 1fr when it opens. */
+.service__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+.service__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  /* Pulls the chips up into the row's bottom padding, so the space between title and
+     chips is --chips-gap and the row keeps --row-pad below the chips. */
+  margin-top: calc(var(--chips-gap) - var(--row-pad));
+  padding: 0 0 var(--row-pad) var(--row-indent);
+}
+
+.chip {
+  padding: 6px 10px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  color: var(--stone-600);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--stone-600);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Desktop: two columns ---------- */
+
+@media (min-width: 1100px) {
+  .main {
+    /* The closed list's height, worked out from its parts so it can be fixed below:
+       label + gap + top rule + four rows (padding, one line of title, bottom rule). */
+    --row-height: calc(2 * var(--row-pad) + 1.15 * var(--size-h3) + 1px);
+    --list-closed: calc(1.3 * 12px + 24px + 1px + 4 * var(--row-height));
+    /* Room kept free under the list for one open row (two lines of chips). */
+    --list-reserve: 96px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 680px) 520px;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 64px;
+    min-height: calc(var(--list-closed) + 2 * var(--list-reserve));
+    padding-block: 32px;
+  }
+
+  /* The list is centred as it looks when closed, and its box keeps that height. An open
+     row spills out of the bottom of the box into the reserved room, so the list only
+     grows downwards and nothing else on the page moves. */
+  .services {
+    height: var(--list-closed);
+  }
+}
