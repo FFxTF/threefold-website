@@ -45,12 +45,13 @@
     />
 
     <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
   </head>
 
   <body>
     <div class="page">
       <!-- Top bar -->
-      <header class="topbar">
+      <header class="topbar reveal" style="--order: 0">
         <img
           class="topbar__logo"
           src="images/logo-threefold.png"
@@ -77,19 +78,19 @@
       <main class="main">
         <!-- Message column -->
         <section class="message">
-          <p class="status">
+          <p class="status reveal" style="--order: 1">
             <span class="status__dot" aria-hidden="true"></span>
             New website launching early 2027
           </p>
 
-          <h1 class="headline">A design agency built on trust and reliability.</h1>
+          <h1 class="headline reveal" style="--order: 2">A design agency built on trust and reliability.</h1>
 
-          <p class="lede">
+          <p class="lede reveal" style="--order: 3">
             For small teams doing big things. We help charities, startups and growing businesses
             tell their story with a brand that does it justice.
           </p>
 
-          <div class="contact">
+          <div class="contact reveal" style="--order: 4">
             <a class="button" href="mailto:hello@thethreefold.agency">
               <span>hello@thethreefold.agency</span>
               <span class="arrow" aria-hidden="true">→</span>
@@ -104,7 +105,7 @@
         </section>
 
         <!-- "What we do" list. Each row is a button that opens its deliverables. -->
-        <section class="services" aria-labelledby="services-label">
+        <section class="services reveal" style="--order: 5" aria-labelledby="services-label">
           <h2 class="services__label" id="services-label">What we do</h2>
 
           <ul class="services__list">
@@ -207,8 +208,9 @@
         </section>
       </main>
 
-      <footer class="footer">
-        <p>© Threefold 2026</p>
+      <footer class="footer reveal" style="--order: 6">
+        <!-- main.js moves the year on when 2027 arrives -->
+        <p>© Threefold <span data-year>2026</span></p>
         <p>Birmingham, UK</p>
       </footer>
     </div>
