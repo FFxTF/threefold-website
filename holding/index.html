@@ -34,7 +34,10 @@
     />
     <meta name="twitter:image" content="https://www.thethreefold.agency/images/og-image.jpg" />
 
-    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <!-- Favicon: the Threefold mark on a cream square, so it shows in dark browser tabs -->
+    <link rel="icon" href="images/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
 
     <!-- Newsreader (headline) and Inter (everything else), from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,13 +55,16 @@
     <div class="page">
       <!-- Top bar -->
       <header class="topbar reveal" style="--order: 0">
-        <img
-          class="topbar__logo"
-          src="images/logo-threefold.png"
-          width="120"
-          height="24"
-          alt="Threefold"
-        />
+        <picture>
+          <source srcset="images/logo-threefold.webp" type="image/webp" />
+          <img
+            class="topbar__logo"
+            src="images/logo-threefold.png"
+            width="120"
+            height="24"
+            alt="Threefold"
+          />
+        </picture>
 
         <nav aria-label="Social media">
           <ul class="social">
@@ -149,9 +155,9 @@
               <div class="service__panel" id="service-2-panel" role="group" aria-labelledby="service-2">
                 <div class="service__clip">
                   <ul class="chips">
-                    <li class="chip">Fundraising campaigns</li>
-                    <li class="chip">Launch campaigns</li>
-                    <li class="chip">Event campaigns</li>
+                    <li class="chip">Fundraising</li>
+                    <li class="chip">Launch</li>
+                    <li class="chip">Events</li>
                   </ul>
                 </div>
               </div>
