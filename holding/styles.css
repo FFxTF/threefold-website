@@ -11,6 +11,7 @@
   --cream-100: #ece9de;
   --stone-600: #5e5b54;
   --violet-500: #9e00f8;
+  --white-0: #ffffff;
   --border-default: #dcd8cc;
   --border-strong: #0e0e0e;
 
@@ -25,6 +26,11 @@
   --duration-ui: 200ms;
   --duration-reveal: 450ms;
   --duration-load: 800ms;
+  /* Row hover, copied from the homepage services rows in the motion prototype */
+  --ease-soft: cubic-bezier(0.45, 0, 0.1, 1);
+  --duration-colour: 350ms;
+  --row-time: 750ms;
+  --row-inset: 24px;
 
   /* Type */
   --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
@@ -307,6 +313,9 @@ button:focus-visible {
 }
 
 .service {
+  /* The row's bottom padding is split in two: the part under the title belongs to the
+     button (and doubles as the gap above the chips), the rest sits under the chips. */
+  padding-bottom: calc(var(--row-pad) - var(--chips-gap));
   border-bottom: 1px solid var(--border-strong);
 }
 
@@ -321,7 +330,7 @@ button:focus-visible {
   gap: 20px;
   width: 100%;
   margin: 0;
-  padding: var(--row-pad) 0;
+  padding: var(--row-pad) 0 var(--chips-gap);
   border: 0;
   border-radius: 0;
   background: none;
@@ -344,7 +353,7 @@ button:focus-visible {
 }
 
 .service__title {
-  flex: 1;
+  flex: 0 1 auto;
   min-width: 0;
   font-weight: 600;
   font-size: var(--size-h3);
@@ -368,10 +377,8 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  /* Pulls the chips up into the row's bottom padding, so the space between title and
-     chips is --chips-gap and the row keeps --row-pad below the chips. */
-  margin-top: calc(var(--chips-gap) - var(--row-pad));
-  padding: 0 0 var(--row-pad) var(--row-indent);
+  margin-right: var(--row-inset);
+  padding: 0 var(--row-inset) var(--chips-gap) var(--row-indent);
 }
 
 .chip {
@@ -463,14 +470,64 @@ button:focus-visible {
 
 /* ---------- Interaction: "What we do" rows ----------
    main.js adds .is-open to one row at a time (hover, keyboard focus or tap) and keeps
-   aria-expanded in step. Everything visual happens here. */
+   aria-expanded in step. Everything visual happens here.
 
-.service__title {
-  transition: color var(--duration-ui) var(--ease);
+   The open state is the homepage services hover from the motion prototype, with the same
+   values: violet wipes in from the left and leaves to the right, the number and title
+   turn white as the violet reaches them, and the contents shift in 24px so the text
+   doesn't sit against the violet's edge. */
+
+.service {
+  position: relative;
+  isolation: isolate;
 }
 
+.service::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1px; /* reaches over the rule under the row, so the fill sits cleanly */
+  z-index: -1;
+  background: var(--violet-500);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--row-time) var(--ease-soft);
+}
+
+.service.is-open::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.service__number,
+.service__title {
+  --colour-delay: 120ms; /* leaving: the left of the row clears first */
+  transition:
+    transform var(--row-time) var(--ease-soft),
+    color var(--duration-colour) var(--ease-soft) var(--colour-delay);
+}
+
+.service.is-open .service__number,
 .service.is-open .service__title {
-  color: var(--violet-500);
+  --colour-delay: 100ms;
+  color: var(--white-0);
+  transform: translateX(var(--row-inset));
+}
+
+/* Keyboard focus: an ink ring, which shows against both the violet and the page. It goes
+   round the whole open row (title and chips); older browsers ring the title part only. */
+.service__button:focus-visible {
+  outline: 2px solid var(--ink-900);
+  outline-offset: 2px;
+}
+
+@supports selector(:has(*)) {
+  .service__button:focus-visible {
+    outline: none;
+  }
+  .service:has(.service__button:focus-visible) {
+    outline: 2px solid var(--ink-900);
+    outline-offset: 2px;
+  }
 }
 
 /* The row's height opens and closes; the panel is hidden once it has finished closing. */
@@ -486,20 +543,37 @@ button:focus-visible {
   transition-delay: 0s;
 }
 
-/* Chips fade up one after another, 40ms apart. They leave together, a little faster. */
+/* The chips slide in with the title... */
+.chips {
+  transition: transform var(--row-time) var(--ease-soft);
+}
+
+.service.is-open .chips {
+  transform: translateX(var(--row-inset));
+}
+
+/* ...and fade up one after another, 40ms apart, white on the violet. They leave together,
+   a little faster, and stay white until they have gone. */
 .chip {
   opacity: 0;
   transform: translateY(8px);
   transition:
     opacity var(--duration-ui) var(--ease),
-    transform var(--duration-ui) var(--ease);
+    transform var(--duration-ui) var(--ease),
+    color 0s linear var(--duration-ui),
+    border-color 0s linear var(--duration-ui);
 }
 
 .service.is-open .chip {
+  border-color: var(--white-0);
+  color: var(--white-0);
   opacity: 1;
   transform: none;
-  transition-duration: var(--duration-reveal);
-  transition-delay: calc(var(--chip-index, 0) * 40ms);
+  transition:
+    opacity var(--duration-reveal) var(--ease) calc(var(--chip-index, 0) * 40ms),
+    transform var(--duration-reveal) var(--ease) calc(var(--chip-index, 0) * 40ms),
+    color 0s,
+    border-color 0s;
 }
 
 .chip:nth-child(2) {
@@ -529,15 +603,19 @@ button:focus-visible {
 }
 
 /* ---------- Reduced motion ----------
-   Rows open and close instantly, with no fade or slide; the colour change stays.
-   Nothing animates on page load, and the arrows don't slide. */
+   Rows open and close instantly: the fill, the colours and the 24px inset switch at once,
+   with no wipe, fade or slide. Nothing animates on page load, and the arrows don't slide. */
 
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     animation: none;
   }
+  .service::before,
+  .service__number,
+  .service__title,
   .service__panel,
   .service.is-open .service__panel,
+  .chips,
   .chip,
   .service.is-open .chip,
   .arrow {
