@@ -160,11 +160,6 @@ button:focus-visible {
   gap: 32px;
 }
 
-/* Instagram and Facebook only show from tablet up; phones get LinkedIn alone. */
-.social__item--wide {
-  display: none;
-}
-
 .social__link {
   display: block;
   padding-block: 12px; /* a comfortable tap area around a 15px label */
@@ -176,9 +171,6 @@ button:focus-visible {
 @media (min-width: 768px) {
   .topbar__logo {
     width: 120px;
-  }
-  .social__item--wide {
-    display: block;
   }
 }
 
